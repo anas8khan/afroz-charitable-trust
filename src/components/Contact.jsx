@@ -7,7 +7,7 @@ const PROGRAMMES = [
   "Village screening camps",
   "School Eye Screening",
   "Hospital equipment & medicines",
-  "DEH Learning Centre",
+  "Dristy Institute of Paramedical and Vision Science",
   "One Eye One Tree",
   "Blanket of Light Mission",
   "Not sure – advise me",

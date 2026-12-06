@@ -89,7 +89,7 @@ export default function Hospital() {
               </li>
             </ul>
             <p className="hospital__extra">
-              {t("A young team of local staff, mostly aged 21–30 — supported by the planned DEH Learning Centre.")}
+              {t("A young team of local staff, mostly aged 21–30 — supported by the planned Dristy Institute of Paramedical and Vision Science.")}
             </p>
           </div>
         </div>

@@ -51,7 +51,7 @@ export default function CsrPartnership() {
           <div className="why__item reveal">
             <span>📍</span>
             <h3>{t("Under-served districts")}</h3>
-            <p>{t("Deep rural and tribal reach in Hazaribagh, Chatra and Koderma — where help is needed most.")}</p>
+            <p>{t("Deep rural and tribal reach across 10 districts of Jharkhand and Bihar — where help is needed most.")}</p>
           </div>
           <div className="why__item reveal">
             <span>🙋</span>
@@ -131,7 +131,7 @@ export default function CsrPartnership() {
           </div>
           <div className="tier reveal">
             <span className="tier__icon">🎓</span>
-            <h4>{t("Build the DEH Learning Centre")}</h4>
+            <h4>{t("Build the Dristy Institute of Paramedical and Vision Science")}</h4>
             <p className="tier__unit">
               <span>{t("Funding unit")}</span>
               <strong>{t("Capital project")}</strong>

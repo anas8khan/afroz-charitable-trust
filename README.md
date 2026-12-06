@@ -18,7 +18,7 @@ Live preview: https://anas8khan.github.io/afroz-charitable-trust/
 | Our work | 6 running programmes with "since" year, Schedule VII tag and key metric, plus "Beyond eye care" |
 | Dristy Eye Hospital | Clinical quality indicators, services, medical team |
 | CSR alignment | Programme → Schedule VII clause → SDG mapping table |
-| Where we work | Hazaribagh, Chatra, Koderma; centres and camp villages |
+| Where we work | 10 districts: Hazaribagh, Chatra, Koderma, Giridih, Ramgarh, Latehar (Jharkhand); Gaya, Nawada, Jehanabad, Arwal (Bihar); centres and camp villages |
 | Stories of change | Featured Kabilash Devi story + beneficiary quotes with photos |
 | From the field | Auto-scrolling gallery of real photos |
 | From our blog | The 3 latest blog articles with a link to the full blog |

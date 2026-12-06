@@ -75,7 +75,7 @@ export default function Transparency() {
             </div>
           </div>
           <div className="leader reveal">
-            <div className="leader__avatar">{t("NK")}</div>
+            <img src={asset("img/trustee-nasreen.jpg")} alt={t("Nasreen Farha Khan")} loading="lazy" />
             <div>
               <h3>{t("Nasreen Farha Khan")}</h3>
               <p className="leader__role">{t("Trustee & Director")}</p>

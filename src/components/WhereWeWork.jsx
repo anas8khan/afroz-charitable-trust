@@ -1,5 +1,10 @@
 import { useT } from "../i18n/LanguageContext";
 
+const DISTRICTS = [
+  { state: "Jharkhand", names: ["Hazaribagh", "Chatra", "Koderma", "Giridih", "Ramgarh", "Latehar"] },
+  { state: "Bihar", names: ["Gaya", "Nawada", "Jehanabad", "Arwal"] },
+];
+
 export default function WhereWeWork() {
   const t = useT();
   return (
@@ -9,8 +14,21 @@ export default function WhereWeWork() {
           <p className="eyebrow">{t("Where We Work")}</p>
           <h2>{t("Rooted in the villages of Jharkhand and Bihar")}</h2>
           <p>
-            {t("We work across Hazaribagh, Chatra and Koderma in Jharkhand and the neighbouring districts of Bihar — areas with large tribal and rural populations, where an eye surgeon can be a full day's journey away.")}
+            {t("We work across 10 districts of Jharkhand and Bihar — areas with large tribal and rural populations, where an eye surgeon can be a full day's journey away.")}
           </p>
+          <div className="districts">
+            <h3>{t("Districts we serve")}</h3>
+            {DISTRICTS.map(({ state, names }) => (
+              <div key={state} className="districts__state">
+                <strong>{t(state)}</strong>
+                <ul className="chips">
+                  {names.map((n) => (
+                    <li key={n}>{t(n)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
           <div className="centres">
             <div className="centre">
               <span className="centre__pin">●</span>
@@ -31,7 +49,7 @@ export default function WhereWeWork() {
             <div className="centre">
               <span className="centre__pin centre__pin--bihar">●</span>
               <div>
-                <strong>{t("Neighbouring districts of Bihar")}</strong>
+                <strong>{t("Gaya, Nawada, Jehanabad and Arwal (Bihar)")}</strong>
                 <p>{t("Patients reached through camps and referrals")}</p>
               </div>
             </div>
