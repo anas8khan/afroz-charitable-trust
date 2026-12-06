@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Blog admin panel (Sveltia CMS) – open https://anas8khan.github.io/afroz-charitable-trust/admin/
+# Admins sign in with "Sign In with Token" using a GitHub token that can write to this repository.
+# Every save/delete is a commit to `main`; GitHub Actions then rebuilds the website (about 1–2 minutes).
+
+backend:
+  name: github
+  repo: anas8khan/afroz-charitable-trust
+  branch: main
+  # Token sign-in only: OAuth ("Sign In with GitHub") needs a login server, which GitHub Pages doesn't provide.
+  auth_methods: [token]
+  commit_messages:
+    create: "Blog: add “{{slug}}”"
+    update: "Blog: update “{{slug}}”"
+    delete: "Blog: delete “{{slug}}”"
+    uploadMedia: "Blog: upload “{{path}}”"
+    deleteMedia: "Blog: delete “{{path}}”"
+
+site_url: https://anas8khan.github.io/afroz-charitable-trust/
+display_url: https://anas8khan.github.io/afroz-charitable-trust/
+logo:
+  src: https://anas8khan.github.io/afroz-charitable-trust/assets/logo-mark.png
+
+# Photos are stored with the rest of the site's photos and converted to compact WebP on upload.
+media_folder: /public/assets/img
+public_folder: /assets/img
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 10000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 70
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Article
+    description: >-
+      Articles shown on the website's Blog page and the "From Our Blog" section of the home page.
+      Write in English; the Hindi version is optional – any empty Hindi field shows the English text.
+    folder: /content/blog
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date}}"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    preview_path: blog/{{slug}}/
+    fields:
+      - name: title
+        label: Title (English)
+        widget: string
+      - name: date
+        label: Publish date
+        widget: datetime
+        type: date
+        default: "{{now}}"
+      - name: published
+        label: Show on website
+        hint: Switch off to hide this article without deleting it.
+        widget: boolean
+        default: true
+      - name: category
+        label: Category
+        widget: select
+        default: news
+        options:
+          - { label: Story of change, value: story }
+          - { label: Hospital, value: hospital }
+          - { label: Education, value: education }
+          - { label: Environment, value: environment }
+          - { label: Relief & rural development, value: relief }
+          - { label: News, value: news }
+      - name: image
+        label: Cover photo
+        hint: A landscape photo works best.
+        widget: image
+      - name: imageAlt
+        label: Photo description (English)
+        hint: One short sentence describing the photo, for people using screen readers.
+        widget: string
+      - name: excerpt
+        label: Short summary (English)
+        hint: One or two sentences shown on the article card and in search results.
+        widget: text
+      - name: body
+        label: Article (English)
+        widget: richtext
+      - name: hi
+        label: Hindi version (optional)
+        widget: object
+        required: false
+        collapsed: auto
+        fields:
+          - { name: title, label: Title (Hindi), widget: string, required: false }
+          - { name: imageAlt, label: Photo description (Hindi), widget: string, required: false }
+          - { name: excerpt, label: Short summary (Hindi), widget: text, required: false }
+          - { name: body, label: Article (Hindi), widget: richtext, required: false }

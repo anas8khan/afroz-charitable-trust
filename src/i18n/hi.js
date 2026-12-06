@@ -1,6 +1,6 @@
-// Hindi dictionary for js/i18n.js. Key = English text exactly as it appears in index.html
+// Hindi dictionary used by t() in src/i18n/LanguageContext.jsx. Key = the English string passed to t()
 // (whitespace collapsed). Anything missing here falls back to English.
-window.HI_DICT = {
+const HI = {
   // Top bar & header
   "Regd. under Indian Trusts Act, 1882": "भारतीय न्यास अधिनियम, 1882 के तहत पंजीकृत",
   "Reg. No. 10949/1310": "पंजीकरण सं. 10949/1310",
@@ -8,8 +8,9 @@ window.HI_DICT = {
   "CSR-1: CSR00020786": "CSR-1: CSR00020786",
   "Afroj": "अफ़रोज",
   "Charitable Trust": "चैरिटेबल ट्रस्ट",
-  "Small Acts… Big Changes": "छोटे प्रयास… बड़े बदलाव",
+  "Small Act… Act Impact": "छोटा प्रयास… बड़ा प्रभाव",
   "About": "परिचय",
+  "Blog": "ब्लॉग",
   "Our Work": "हमारा कार्य",
   "Hospital": "अस्पताल",
   "Impact": "प्रभाव",
@@ -184,8 +185,9 @@ window.HI_DICT = {
   "Eye exercise": "नेत्र व्यायाम",
   "Also: in-patient wards, optical shop, ambulance, and a vision centre in Koderma.": "साथ ही: भर्ती वार्ड, ऑप्टिकल शॉप, एम्बुलेंस और कोडरमा में विज़न सेंटर।",
   "Medical team": "चिकित्सा टीम",
+  "Dr. Chandan Bihari Dixit": "डॉ. चंदन बिहारी दीक्षित",
+  "MBBS, MS · Full-time resident surgeon": "MBBS, MS · पूर्णकालिक रेज़िडेंट सर्जन",
   "Dr. Sajid Murtuza": "डॉ. साजिद मुर्तज़ा",
-  "MBBS, MS · Full-time surgeon": "MBBS, MS · पूर्णकालिक सर्जन",
   "Dr. Sudhanshu Kumar": "डॉ. सुधांशु कुमार",
   "MBBS, MS · Visiting surgeon": "MBBS, MS · विज़िटिंग सर्जन",
   "Dr. Ranjan Kumar": "डॉ. रंजन कुमार",
@@ -462,7 +464,37 @@ window.HI_DICT = {
   "Above ₹1 crore": "₹1 करोड़ से अधिक",
   "Message": "संदेश",
   "Send Enquiry": "पूछताछ भेजें",
-  "Your email app will open with the details filled in.": "आपका ईमेल ऐप भरे हुए विवरण के साथ खुलेगा।",
+  "Sending…": "भेजा जा रहा है…",
+  "Select an option": "एक विकल्प चुनें",
+  "All fields are required.": "सभी फ़ील्ड आवश्यक हैं।",
+  "Your enquiry goes straight to": "आपकी पूछताछ सीधे यहाँ पहुँचती है:",
+  "Thank you! Your enquiry has been sent. Our CSR team will get back to you shortly.": "धन्यवाद! आपकी पूछताछ भेज दी गई है। हमारी CSR टीम जल्द ही आपसे संपर्क करेगी।",
+  "Sorry, your enquiry could not be sent. Please try again or email us at": "क्षमा करें, आपकी पूछताछ नहीं भेजी जा सकी। कृपया दोबारा प्रयास करें या हमें ईमेल करें:",
+  "Please enter a valid phone number.": "कृपया मान्य फ़ोन नंबर दर्ज करें।",
+  "Follow us": "हमें फ़ॉलो करें",
+  "Your email app should now open with the enquiry addressed to": "आपका ईमेल ऐप अब इस पते पर भेजी जाने वाली पूछताछ के साथ खुल जाना चाहिए:",
+  ". Please press Send there to complete your enquiry.": "। पूछताछ पूरी करने के लिए वहाँ 'भेजें' दबाएँ।",
+  "Sending opens your email app with the enquiry addressed to": "भेजने पर आपका ईमेल ऐप इस पते पर पूछताछ के साथ खुलेगा:",
+
+  // Blog
+  "From Our Blog": "हमारे ब्लॉग से",
+  "News, stories and updates from the field": "ज़मीन से ख़बरें, कहानियाँ और अपडेट",
+  "Read about the people, programmes and progress behind the numbers.": "आँकड़ों के पीछे के लोगों, कार्यक्रमों और प्रगति के बारे में पढ़ें।",
+  "View all articles": "सभी लेख देखें",
+  "Read more →": "आगे पढ़ें →",
+  "min read": "मिनट में पढ़ें",
+  "Stories and updates from the field": "ज़मीन से कहानियाँ और अपडेट",
+  "News from our hospital, camps and programmes in rural Jharkhand and Bihar.": "ग्रामीण झारखंड और बिहार में हमारे अस्पताल, शिविरों और कार्यक्रमों से ख़बरें।",
+  "← All articles": "← सभी लेख",
+  "Share this story": "यह कहानी साझा करें",
+  "Help write the next story": "अगली कहानी लिखने में मदद करें",
+  "Partner with us under CSR or make a donation to fund free surgeries, screenings and relief in rural Jharkhand and Bihar.": "ग्रामीण झारखंड और बिहार में मुफ़्त ऑपरेशन, जाँच और राहत के लिए CSR के तहत हमसे जुड़ें या दान करें।",
+  "More articles": "और लेख",
+  "Article not found": "लेख नहीं मिला",
+  "Page not found": "पेज नहीं मिला",
+  "The page you are looking for may have been moved or no longer exists.": "आप जो पेज खोज रहे हैं, वह शायद हटा दिया गया है या अब मौजूद नहीं है।",
+  "Go to the home page": "होम पेज पर जाएँ",
+  "Read our blog": "हमारा ब्लॉग पढ़ें",
 
   // Footer & float
   "Donate": "दान करें",
@@ -471,7 +503,7 @@ window.HI_DICT = {
   "NGO Darpan: JH/2019/0222766": "NGO दर्पण: JH/2019/0222766",
   "© 2026 Afroj Charitable Trust. All rights reserved.": "© 2026 अफ़रोज चैरिटेबल ट्रस्ट। सर्वाधिकार सुरक्षित।",
   "Clinical unit:": "चिकित्सा इकाई:",
-  "Afroj Charitable Trust – Small Acts… Big Changes": "अफ़रोज चैरिटेबल ट्रस्ट – छोटे प्रयास… बड़े बदलाव",
+  "Afroj Charitable Trust – Small Act… Act Impact": "अफ़रोज चैरिटेबल ट्रस्ट – छोटा प्रयास… बड़ा प्रभाव",
 
   // Content update: headline, Jharkhand & Bihar, journey
   "Jharkhand & Bihar · Since 2013": "झारखंड और बिहार · 2013 से",
@@ -500,3 +532,5 @@ window.HI_DICT = {
   "Free eye check-ups and spectacles for children in rural and urban schools.": "ग्रामीण और शहरी स्कूलों में बच्चों के लिए मुफ़्त नेत्र जाँच और चश्मे।",
   "Warm blankets for patients and poor families every winter. The trust is also registered on NGO Darpan.": "हर सर्दी में मरीज़ों और गरीब परिवारों के लिए गर्म कंबल। ट्रस्ट NGO दर्पण पर भी पंजीकृत हुआ।",
 };
+
+export default HI;

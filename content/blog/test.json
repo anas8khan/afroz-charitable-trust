@@ -1,0 +1,11 @@
+{
+  "title": "test",
+  "date": "2026-12-06",
+  "published": true,
+  "category": "education",
+  "image": "/assets/img/tree-2.jpg",
+  "imageAlt": "test",
+  "excerpt": "testing",
+  "body": "tesing",
+  "hi": null
+}

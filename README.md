@@ -8,7 +8,7 @@ Live preview: https://anas8khan.github.io/afroz-charitable-trust/
 
 | Section | Purpose for CSR funders |
 |---|---|
-| Top bar | Registration facts up front (Reg. No., Act, 12A/80G, CSR-1) |
+| Top bar | Registration facts up front (Reg. No., Act, 12A/80G, CSR-1), official email, phone, social media icons, EN/हिंदी switch |
 | Hero | Real field photo, 'Small acts in every village, big changes in every life' headline, all programmes in one line, CSR call to action, impact card |
 | Impact numbers | 74,344+ free surgeries since 2013, 6,254 in 2025–26, 1,00,000+ patients/year, 93% surgeries free, 50,000+ students, 10,000+ trees |
 | Who we are | Origin story (2011 survey → 2013 registration → own hospital), 3 centres, govt. support |
@@ -21,11 +21,14 @@ Live preview: https://anas8khan.github.io/afroz-charitable-trust/
 | Where we work | Hazaribagh, Chatra, Koderma; centres and camp villages |
 | Stories of change | Featured Kabilash Devi story + beneficiary quotes with photos |
 | From the field | Auto-scrolling gallery of real photos |
+| From our blog | The 3 latest blog articles with a link to the full blog |
 | CSR partnership | "Close the gap" meter (6,254 of 10,000), why partner, 6 funding options, process, 2026–30 roadmap, proposal request |
 | Partners | DBCS/NPCBVI, Ayushman Bharat, Dristy Eye Hospital, "Your company" |
 | Transparency & governance | Registration numbers, audited fund use, documents, compliance, trustees, hospital disclosure |
 | Get involved | Corporates, individual donors (Razorpay), volunteers, spread the word |
-| Contact | CSR contact person and enquiry form (opens a pre-filled email to the trust) |
+| Contact | CSR contact person and enquiry form (all fields required; sent to csr@afrojcharitabletrust.org – see below) |
+
+Other pages: **Blog** (`/blog/`, all articles) and one page per article (`/blog/<slug>/`). Tagline under the logo: **Small Act… Act Impact** (logo image `public/assets/logo.png` and the header text).
 
 Inspired by what works for established NGOs such as NBJK (focus areas, impact numbers, stories, partners, governance, get-involved paths), adapted for corporate CSR decision makers.
 
@@ -37,18 +40,86 @@ Inspired by what works for established NGOs such as NBJK (focus areas, impact nu
 
 ## Language
 
-`EN | हिंदी` switch in the top bar. English text in `index.html` is the key; Hindi translations live in `js/hi.js`. Anything not translated falls back to English. The choice is remembered, and `?lang=hi` opens the Hindi version directly. When you change English text in `index.html`, update the matching key in `js/hi.js`.
+`EN | हिंदी` switch in the top bar. Every English string in the components is wrapped in `t("…")`; the English text is the key and Hindi translations live in `src/i18n/hi.js`. Anything not translated falls back to English. The choice is remembered, and `?lang=hi` opens the Hindi version directly. When you change English text in a component, update the matching key in `src/i18n/hi.js`.
+
+## Contact details, social media and enquiry form
+
+All shared details live in `src/config.js`:
+
+- `OFFICIAL_EMAIL` – csr@afrojcharitabletrust.org, used in the top bar, contact section, enquiry form and footer.
+- `SOCIAL_LINKS` – Facebook, Instagram, X, YouTube and LinkedIn icons shown in the top bar and footer. Paste each profile URL into `url`; icons without a URL are shown but not clickable.
+
+The CSR enquiry form (all fields required) sends submissions to csr@afrojcharitabletrust.org through [Web3Forms](https://web3forms.com).
+
+> **Status: Web3Forms setup is pending.** Until the access key is added, submitting the form opens the visitor's email app with the enquiry already addressed to csr@afrojcharitabletrust.org, so no enquiries are lost. Once the key is set, the form sends directly without opening an email app.
+
+1. Create a free access key at web3forms.com using **csr@afrojcharitabletrust.org**. Web3Forms only delivers to the email the key was created for.
+2. Local development: copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY`.
+3. GitHub Pages: add a repository variable `VITE_WEB3FORMS_KEY` (Settings → Secrets and variables → Actions → Variables), then re-run the deploy workflow.
+
+## Blog – adding, editing and deleting articles (admin guide)
+
+Admins manage the blog in a web admin panel – no coding needed:
+
+**https://anas8khan.github.io/afroz-charitable-trust/admin/**
+
+### One-time setup for each admin
+
+1. The admin needs a GitHub account with write access to this repository (repository owner: Settings → Collaborators → Add people).
+2. Open the admin panel and click **Sign In Using Access Token**. The dialog links to GitHub's token page with the right permission pre-selected. Alternatively create a *fine-grained token* yourself: Repository access → only `anas8khan/afroz-charitable-trust`; Permissions → **Contents: Read and write**.
+3. Paste the token. The browser remembers it; sign in again when the token expires.
+
+### Add an article
+
+1. Open **Blog** and click **New**.
+2. Fill in the title, publish date, category, cover photo (upload a photo – it is resized and converted to WebP automatically), photo description, short summary and the article text. Use the editor toolbar for headings, bullet lists, quotes, links and photos inside the article.
+3. Optional: open **Hindi version** and add the Hindi text. Any Hindi field left empty shows the English text on the Hindi site.
+4. Click **Save**. The website updates in about 1–2 minutes (GitHub Actions rebuilds it).
+
+### Edit, hide or delete an article
+
+- **Edit:** open the article, change it, **Save**.
+- **Hide without deleting:** switch off **Show on website** and save.
+- **Delete:** open the article and choose **Delete Entry** (in the editor's menu), or select it in the list and delete. The article and its page are removed at the next rebuild.
+
+The newest articles (by publish date) appear first; the home page shows the latest three.
+
+### How it works (for developers)
+
+- Each article is a JSON file in `content/blog/<slug>.json`; the file name is the URL slug. Photos go to `public/assets/img/`.
+- The admin panel is [Sveltia CMS](https://sveltiacms.app) (compatible with Decap/Netlify CMS), configured in `public/admin/config.yml`. Every save/delete is a commit to `main`, which triggers the deploy workflow.
+- Sign-in uses GitHub access tokens because GitHub Pages has no login server. For a one-click "Sign in with GitHub" button, deploy [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) and set `base_url` in the config.
+- `src/blog/normalize.js` reads the files for the site and the build. Category labels (EN/हिंदी) and colours are set in `CATEGORIES` there and must match the category options in `config.yml`.
+- The build writes a real HTML page for `/blog/` and every article (with its own title, description and preview image) plus `404.html`, so links work on GitHub Pages.
 
 ## Before launch – details to fill in
 
 Partnership options show a funding unit (per 100 surgeries, per camp series, etc.) instead of fixed prices; budgets go in the project proposal.
 
 - [ ] CSR proposal PDF and downloadable impact report
-- [ ] Trust's own email/domain (currently imranchouparan@gmail.com)
+- [ ] **Pending:** Web3Forms access key for csr@afrojcharitabletrust.org (see above – the form uses the email-app fallback until then)
+- [ ] Social media profile URLs in `src/config.js`
+- [ ] Review the 4 starter blog articles (written from facts on this website) and their publish dates
+- [ ] Add blog admins as repository collaborators
 - [ ] A photo of Kabilash Devi (with consent) for the featured story
 - [ ] Partner/supporter logos and any CSR partner testimonials
 - [ ] Professional photo of Md. Imran Khan in formal wear (current photo has a studio background added)
 - [ ] Hindi review by a native speaker
 ## Tech
 
-Plain HTML, CSS and JavaScript – no build step. Hosted on GitHub Pages. Photos in `assets/img/` are real field photos from the trust's programmes, resized for fast loading.
+React 18 + Vite. Photos in `public/assets/img/` are real field photos from the trust's programmes, resized for fast loading.
+
+```bash
+npm install      # install dependencies
+npm run dev      # local dev server
+npm run build    # production build in dist/
+npm run preview  # preview the production build
+```
+
+- `src/pages/` – Home, Blog, article and 404 pages; `src/routes.js` – URL → page and base-path helpers
+- `src/components/` – one component per page section (`TopBar`, `Header`, `Hero`, …, `BlogTeaser`, `Contact`, `Footer`)
+- `src/blog/` + `content/blog/` – blog loader and article files; `public/admin/` – blog admin panel
+- `src/i18n/` – language context (`t()`) and Hindi dictionary
+- `src/styles.css` – all styles
+
+Deployment: `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every push to `main` (including blog changes saved in the admin panel). In the repository's Settings → Pages, set **Source** to **GitHub Actions**. `base` and `SITE_URL` in `vite.config.js` and the URLs in `public/admin/config.yml` point to `https://anas8khan.github.io/afroz-charitable-trust/`; update them when moving to a custom domain.
