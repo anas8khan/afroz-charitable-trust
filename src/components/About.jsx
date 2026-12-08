@@ -7,7 +7,7 @@ export default function About() {
     <section className="section about" id="about">
       <div className="container split">
         <div className="about__media reveal reveal--left">
-          <img className="about__img about__img--main" src={asset("img/care-2.jpg")} alt={t("Village eye camp run by the trust")} loading="lazy" />
+          <img className="about__img about__img--main" src={asset("img/drivers-camp-registration.jpg")} alt={t("Free eye check-up camp run by the trust")} loading="lazy" />
           {" "}
           <img className="about__img about__img--small" src={asset("img/hospital.jpg")} alt={t("Dristy Eye Hospital, Chouparan")} loading="lazy" />
           <div className="about__badge"><strong>2013</strong><span>{t("Serving Jharkhand & Bihar since")}</span></div>

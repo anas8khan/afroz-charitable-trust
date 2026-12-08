@@ -47,7 +47,7 @@ const HI = {
   "Trees planted by patients": "मरीज़ों द्वारा लगाए गए पेड़",
 
   // About
-  "Village eye camp run by the trust": "ट्रस्ट द्वारा आयोजित गाँव का नेत्र शिविर",
+  "Free eye check-up camp run by the trust": "ट्रस्ट द्वारा आयोजित मुफ़्त नेत्र जाँच शिविर",
   "Dristy Eye Hospital, Chouparan": "दृष्टि आई हॉस्पिटल, चौपारण",
   "Who We Are": "हम कौन हैं",
   "A community trust that grew out of one simple idea: no one should go blind because they are poor.":
@@ -114,7 +114,7 @@ const HI = {
   // Programmes
   "Programmes that change lives on the ground": "ज़मीन पर ज़िंदगियाँ बदलने वाले कार्यक्रम",
   "Each programme is running today, has a track record, and can be scaled with CSR support.": "हर कार्यक्रम आज चल रहा है, उसका ठोस रिकॉर्ड है, और CSR सहयोग से इसे बढ़ाया जा सकता है।",
-  "Free cataract surgery patients": "मुफ़्त मोतियाबिंद ऑपरेशन के मरीज़",
+  "Patients after free cataract surgery at Dristy Eye Hospital": "दृष्टि आई हॉस्पिटल में मुफ़्त मोतियाबिंद ऑपरेशन के बाद मरीज़",
   "Core programme": "मुख्य कार्यक्रम",
   "Health · Schedule VII (i)": "स्वास्थ्य · अनुसूची VII (i)",
   "Free Cataract Surgery": "मुफ़्त मोतियाबिंद ऑपरेशन",
@@ -240,7 +240,7 @@ const HI = {
   // Stories
   "Stories of Change": "बदलाव की कहानियाँ",
   "Real people. Real villages. Restored lives.": "असली लोग। असली गाँव। संवरती ज़िंदगियाँ।",
-  "Cataract surgery in progress at Dristy Eye Hospital": "दृष्टि आई हॉस्पिटल में चल रहा मोतियाबिंद ऑपरेशन",
+  "Eye examination at a free screening camp by Dristy Eye Hospital": "दृष्टि आई हॉस्पिटल के मुफ़्त जाँच शिविर में आँखों की जाँच",
   "Kabilash Devi: from rejected to independent": "कबिलाश देवी: उपेक्षा से आत्मनिर्भरता तक",
   "Kabilash Devi's eyesight had failed so badly that she could no longer look after herself, and her own family had turned away from her. A screening camp in her village brought her to Dristy Eye Hospital, where free cataract surgery restored her sight.":
     "कबिलाश देवी की आँखों की रोशनी इतनी कम हो गई थी कि वे अपना ख़याल भी नहीं रख पाती थीं, और उनके अपने परिवार ने उनसे मुँह मोड़ लिया था। गाँव में लगे एक जाँच शिविर के ज़रिए वे दृष्टि आई हॉस्पिटल पहुँचीं, जहाँ मुफ़्त मोतियाबिंद ऑपरेशन से उनकी रोशनी लौट आई।",
@@ -275,12 +275,15 @@ const HI = {
   "Village eye camp": "गाँव का नेत्र शिविर",
   "Blanket distribution": "कंबल वितरण",
   "School eye screening": "स्कूल नेत्र जाँच",
-  "Patient care": "मरीज़ों की देखभाल",
+  "Free eye check-up camp for truck drivers on Drivers' Day": "ड्राइवर्स डे पर ट्रक ड्राइवरों के लिए मुफ़्त नेत्र जाँच शिविर",
+  "Vision test with a trial lens frame": "ट्रायल लेंस फ़्रेम से दृष्टि जाँच",
+  "Patients after cataract surgery": "मोतियाबिंद ऑपरेशन के बाद मरीज़",
+  "Eye examination at a free camp": "मुफ़्त शिविर में आँखों की जाँच",
+  "Free medicines at an eye camp": "नेत्र शिविर में मुफ़्त दवाइयाँ",
   "Environment awareness drive": "पर्यावरण जागरूकता अभियान",
   "Planting a tree after surgery": "ऑपरेशन के बाद पेड़ लगाते हुए",
   "Winter relief": "सर्दी राहत",
   "Doorstep eye check-up": "घर-द्वार नेत्र जाँच",
-  "Hospital care": "अस्पताल में देखभाल",
 
   // CSR partnership
   "Partner With Us": "हमसे जुड़ें",

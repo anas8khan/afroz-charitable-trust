@@ -23,6 +23,6 @@ export const formatDate = (iso, lang) => {
 
 export const readMinutes = (post) => Math.max(1, Math.round(post.en.body.split(/\s+/).filter(Boolean).length / 200));
 
-// Article body (Markdown) -> HTML. Images inserted in the editor are saved as /assets/...; prefix the site base path.
+// Article body (Markdown) -> HTML. Site-relative links and images (/assets/..., /#csr, /blog/...) get the base path.
 export const renderBody = (markdown) =>
-  marked.parse(markdown, { async: false }).replace(/(src|href)="\/assets\//g, `$1="${BASE}assets/`);
+  marked.parse(markdown, { async: false }).replace(/(src|href)="\/(?!\/)/g, `$1="${BASE}`);

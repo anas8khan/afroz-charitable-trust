@@ -11,7 +11,7 @@ export default function Stories() {
           <h2>{t("Real people. Real villages. Restored lives.")}</h2>
         </div>
         <article className="feature-story reveal">
-          <img src={asset("img/care-3.jpg")} alt={t("Cataract surgery in progress at Dristy Eye Hospital")} loading="lazy" />
+          <img src={asset("img/drivers-camp-exam.jpg")} alt={t("Eye examination at a free screening camp by Dristy Eye Hospital")} loading="lazy" />
           <div className="feature-story__body">
             <span className="tag tag--health">{t("Story of change")}</span>
             <h3>{t("Kabilash Devi: from rejected to independent")}</h3>

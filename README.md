@@ -47,7 +47,7 @@ Inspired by what works for established NGOs such as NBJK (focus areas, impact nu
 All shared details live in `src/config.js`:
 
 - `OFFICIAL_EMAIL` – csr@afrojcharitabletrust.org, used in the top bar, contact section, enquiry form and footer.
-- `SOCIAL_LINKS` – Facebook, Instagram, X, YouTube and LinkedIn icons shown in the top bar and footer. Paste each profile URL into `url`; icons without a URL are shown but not clickable.
+- `SOCIAL_LINKS` – Facebook, Instagram and LinkedIn icons (with the trust's profile links) shown in the top bar and footer. To add another network, add an entry here with an icon defined in `src/components/SocialLinks.jsx` (X and YouTube icons are already there).
 
 The CSR enquiry form (all fields required) sends submissions to csr@afrojcharitabletrust.org through [Web3Forms](https://web3forms.com).
 
@@ -98,8 +98,7 @@ Partnership options show a funding unit (per 100 surgeries, per camp series, etc
 
 - [ ] CSR proposal PDF and downloadable impact report
 - [ ] **Pending:** Web3Forms access key for csr@afrojcharitabletrust.org (see above – the form uses the email-app fallback until then)
-- [ ] Social media profile URLs in `src/config.js`
-- [ ] Review the 4 starter blog articles (written from facts on this website) and their publish dates
+- [ ] Review the starter blog articles (written from facts on this website) and their publish dates; delete the "test" article
 - [ ] Add blog admins as repository collaborators
 - [ ] A photo of Kabilash Devi (with consent) for the featured story
 - [ ] Partner/supporter logos and any CSR partner testimonials
@@ -107,7 +106,7 @@ Partnership options show a funding unit (per 100 surgeries, per camp series, etc
 - [ ] Hindi review by a native speaker
 ## Tech
 
-React 18 + Vite. Photos in `public/assets/img/` are real field photos from the trust's programmes, resized for fast loading.
+React 18 + Vite. Photos in `public/assets/img/` are real photos from the trust's programmes and hospital (including the Drivers' Day eye camp, `drivers-camp-*.jpg`), resized for fast loading.
 
 ```bash
 npm install      # install dependencies

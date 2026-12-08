@@ -14,7 +14,7 @@ export default function OurWork() {
         <div className="programs">
           <article className="program program--featured reveal">
             <div className="program__img">
-              <img src={asset("img/care-1.jpg")} alt={t("Free cataract surgery patients")} loading="lazy" />
+              <img src={asset("img/care-2.jpg")} alt={t("Patients after free cataract surgery at Dristy Eye Hospital")} loading="lazy" />
               <span className="program__since">{t("Core programme")}</span>
             </div>
             <div className="program__body">

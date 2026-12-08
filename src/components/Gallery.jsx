@@ -3,15 +3,19 @@ import { useT } from "../i18n/LanguageContext";
 
 const PHOTOS = [
   ["tree-2.jpg", "Tree plantation with patients"],
+  ["drivers-camp-banner.jpg", "Free eye check-up camp for truck drivers on Drivers' Day"],
   ["camp-2.jpg", "Village eye camp"],
   ["blanket-2.jpg", "Blanket distribution"],
+  ["drivers-camp-eye-test.jpg", "Vision test with a trial lens frame"],
   ["school-2.jpg", "School eye screening"],
-  ["care-3.jpg", "Patient care"],
+  ["care-2.jpg", "Patients after cataract surgery"],
+  ["drivers-camp-ophthalmoscope.jpg", "Eye examination at a free camp"],
   ["env-2.jpg", "Environment awareness drive"],
   ["tree-3.jpg", "Planting a tree after surgery"],
+  ["drivers-camp-medicines.jpg", "Free medicines at an eye camp"],
   ["blanket-3.jpg", "Winter relief"],
   ["camp-3.jpg", "Doorstep eye check-up"],
-  ["care-4.jpg", "Hospital care"],
+  ["hospital-2.jpg", "Dristy Eye Hospital, Chouparan"],
 ];
 
 export default function Gallery() {
