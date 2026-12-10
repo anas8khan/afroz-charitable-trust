@@ -51,7 +51,7 @@ All shared details live in `src/config.js`:
 
 The CSR enquiry form (all fields required) sends submissions to csr@afrojcharitabletrust.org through [Web3Forms](https://web3forms.com).
 
-> **Status: Web3Forms setup is pending.** Until the access key is added, submitting the form opens the visitor's email app with the enquiry already addressed to csr@afrojcharitabletrust.org, so no enquiries are lost. Once the key is set, the form sends directly without opening an email app.
+> **Status: live.** The access key (created for csr@afrojcharitabletrust.org) is stored as the repository variable `VITE_WEB3FORMS_KEY` and built into the site. If the variable is ever removed, the form falls back to opening the visitor's email app addressed to csr@afrojcharitabletrust.org.
 
 1. Create a free access key at web3forms.com using **csr@afrojcharitabletrust.org**. Web3Forms only delivers to the email the key was created for.
 2. Local development: copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY`.
@@ -97,7 +97,7 @@ The newest articles (by publish date) appear first; the home page shows the late
 Partnership options show a funding unit (per 100 surgeries, per camp series, etc.) instead of fixed prices; budgets go in the project proposal.
 
 - [ ] CSR proposal PDF and downloadable impact report
-- [ ] **Pending:** Web3Forms access key for csr@afrojcharitabletrust.org (see above – the form uses the email-app fallback until then)
+- [x] Web3Forms access key for csr@afrojcharitabletrust.org (repository variable `VITE_WEB3FORMS_KEY`)
 - [ ] Review the starter blog articles (written from facts on this website) and their publish dates; delete the "test" article
 - [ ] Add blog admins as repository collaborators
 - [ ] A photo of Kabilash Devi (with consent) for the featured story
