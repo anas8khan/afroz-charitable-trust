@@ -21,7 +21,7 @@ import Contact from "../components/Contact";
 
 const META = {
   en: {
-    title: "Afroj Charitable Trust | Small Act, Act Impact in Rural Jharkhand & Bihar since 2013",
+    title: "Afroj Charitable Trust | Free Cataract Surgery & Eye Care NGO in Jharkhand & Bihar",
     description:
       "Afroj Charitable Trust (Reg. No. 10949/1310 · 12A · 80G · CSR-1 CSR00020786) has provided 74,344+ free cataract surgeries in rural Jharkhand and Bihar, alongside school eye screening, health camps, winter relief, tree plantation and skill training. Partner with us under CSR.",
   },

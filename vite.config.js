@@ -16,8 +16,12 @@ const readPosts = () =>
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Replace the content="…" of a <meta> tag identified by name= or property=.
+const setMeta = (html, attr, key, value) => html.replace(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*`), `$1${escapeHtml(value)}`);
+
 // GitHub Pages only serves files that exist, so write a copy of index.html for /blog/ and every
-// /blog/<slug>/ (with its own title, description and preview image), plus 404.html for unknown URLs.
+// /blog/<slug>/ (each with its own title, description, canonical URL, share image and structured data),
+// plus 404.html for unknown URLs and sitemap.xml for search engines.
 function staticPages() {
   let outDir;
   return {
@@ -28,29 +32,95 @@ function staticPages() {
     },
     closeBundle() {
       const html = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-      const page = (rel, { title, description, image }) => {
-        let out = html
-          .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*/, `$1${escapeHtml(description)}`)
-          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${escapeHtml(title)}`)
-          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${escapeHtml(description)}`);
-        if (image) out = out.replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE_URL}assets/${image}`);
+      const page = (rel, { url, title, description, image, imageAlt, noindex, jsonLd, type = "website" }) => {
+        let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
+        for (const [attr, key, value] of [
+          ["name", "description", description],
+          ["property", "og:type", type],
+          ["property", "og:url", url],
+          ["property", "og:title", title],
+          ["property", "og:description", description],
+          ["name", "twitter:title", title],
+          ["name", "twitter:description", description],
+        ]) out = setMeta(out, attr, key, value);
+        out = out.replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`).replace(/<link rel="alternate" hreflang[^>]*>\s*/g, "");
+        if (image) {
+          for (const [attr, key] of [["property", "og:image"], ["name", "twitter:image"]]) out = setMeta(out, attr, key, `${SITE_URL}assets/${image}`);
+          out = out.replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
+          out = setMeta(out, "property", "og:image:alt", imageAlt || title);
+        }
+        if (noindex) out = setMeta(out, "name", "robots", "noindex, follow");
+        if (jsonLd) out = out.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n</head>`);
         const file = path.join(outDir, rel);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, out);
       };
+
+      const posts = readPosts().sort((a, b) => b.date.localeCompare(a.date));
+      const blogUrl = `${SITE_URL}blog/`;
       page("blog/index.html", {
-        title: "Blog | Afroj Charitable Trust",
-        description: "News from our hospital, camps and programmes in rural Jharkhand and Bihar.",
+        url: blogUrl,
+        title: "Blog – Stories & Updates | Afroj Charitable Trust",
+        description: "News, patient stories and updates from Afroj Charitable Trust's free eye hospital, village camps and programmes in rural Jharkhand and Bihar.",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "Afroj Charitable Trust Blog",
+          url: blogUrl,
+          publisher: { "@id": `${SITE_URL}#org` },
+          blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.en.title, url: `${blogUrl}${p.slug}/`, datePublished: p.date })),
+        },
       });
-      for (const post of readPosts()) {
+      for (const post of posts) {
+        const url = `${blogUrl}${post.slug}/`;
         page(`blog/${post.slug}/index.html`, {
+          url,
+          type: "article",
           title: `${post.en.title} | Afroj Charitable Trust`,
           description: post.en.excerpt,
           image: post.image,
+          imageAlt: post.en.imageAlt,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "BlogPosting",
+                headline: post.en.title,
+                description: post.en.excerpt,
+                image: `${SITE_URL}assets/${post.image}`,
+                datePublished: post.date,
+                dateModified: post.date,
+                inLanguage: "en-IN",
+                mainEntityOfPage: url,
+                author: { "@type": "Organization", name: "Afroj Charitable Trust", url: SITE_URL },
+                publisher: { "@type": "Organization", name: "Afroj Charitable Trust", logo: { "@type": "ImageObject", url: `${SITE_URL}assets/logo.png` } },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                  { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
+                  { "@type": "ListItem", position: 3, name: post.en.title, item: url },
+                ],
+              },
+            ],
+          },
         });
       }
-      page("404.html", { title: "Page not found | Afroj Charitable Trust", description: "This page could not be found." });
+      page("404.html", { url: SITE_URL, title: "Page not found | Afroj Charitable Trust", description: "This page could not be found.", noindex: true });
+
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = [
+        { loc: SITE_URL, lastmod: today, priority: "1.0", changefreq: "weekly" },
+        { loc: blogUrl, lastmod: posts[0]?.date || today, priority: "0.8", changefreq: "weekly" },
+        ...posts.map((p) => ({ loc: `${blogUrl}${p.slug}/`, lastmod: p.date, priority: "0.6", changefreq: "monthly" })),
+      ];
+      fs.writeFileSync(
+        path.join(outDir, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+          .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`)
+          .join("\n")}\n</urlset>\n`
+      );
     },
   };
 }

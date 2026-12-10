@@ -1,0 +1,10 @@
+{
+  "name": "Afroj Charitable Trust",
+  "short_name": "Afroj Trust",
+  "description": "Free cataract surgery and eye care for rural Jharkhand and Bihar since 2013.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#055e26",
+  "icons": [{ "src": "/assets/logo-mark.png", "sizes": "255x260", "type": "image/png" }]
+}
