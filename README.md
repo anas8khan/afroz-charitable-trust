@@ -2,7 +2,7 @@
 
 Website for **Afroj Charitable Trust** (Reg. No. 10949/1310, Indian Trusts Act 1882, est. 2013), Chouparan, Hazaribagh, Jharkhand, serving villages across Jharkhand and Bihar. It is built to explain **what the trust does, how it works and its impact**, so CSR teams and donors can decide to fund it quickly.
 
-Live preview: https://anas8khan.github.io/afroz-charitable-trust/
+Live site: https://afrojcharitabletrust.org/ (GitHub Pages with a custom domain registered at GoDaddy)
 
 ## Page structure
 
@@ -61,7 +61,7 @@ The CSR enquiry form (all fields required) sends submissions to csr@afrojcharita
 
 Admins manage the blog in a web admin panel – no coding needed:
 
-**https://anas8khan.github.io/afroz-charitable-trust/admin/**
+**https://afrojcharitabletrust.org/admin/**
 
 ### One-time setup for each admin
 
@@ -121,4 +121,18 @@ npm run preview  # preview the production build
 - `src/i18n/` – language context (`t()`) and Hindi dictionary
 - `src/styles.css` – all styles
 
-Deployment: `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every push to `main` (including blog changes saved in the admin panel). In the repository's Settings → Pages, set **Source** to **GitHub Actions**. `base` and `SITE_URL` in `vite.config.js` and the URLs in `public/admin/config.yml` point to `https://anas8khan.github.io/afroz-charitable-trust/`; update them when moving to a custom domain.
+Deployment: `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every push to `main` (including blog changes saved in the admin panel). In the repository's Settings → Pages, **Source** is **GitHub Actions** and the **custom domain** is `afrojcharitabletrust.org` with HTTPS enforced. `base` (`/`) and `SITE_URL` in `vite.config.js`, the `og:image` URL in `index.html` and the URLs in `public/admin/config.yml` all use `https://afrojcharitabletrust.org/`.
+
+### Domain (GoDaddy DNS)
+
+The domain uses GoDaddy's default nameservers. DNS records pointing it to GitHub Pages:
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `anas8khan.github.io` |
+
+`www.afrojcharitabletrust.org` redirects to `afrojcharitabletrust.org` automatically. Email records (MX) for `csr@afrojcharitabletrust.org` are separate and must not be removed when editing these.

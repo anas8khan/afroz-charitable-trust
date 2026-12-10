@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { normalizePost, slugFromPath } from "./src/blog/normalize.js";
 
-const SITE_URL = "https://anas8khan.github.io/afroz-charitable-trust/";
+const SITE_URL = "https://afrojcharitabletrust.org/";
 const BLOG_DIR = path.resolve("content/blog");
 
 const readPosts = () =>
@@ -72,8 +72,8 @@ function adminIndexInDev() {
   };
 }
 
-// Served from https://anas8khan.github.io/afroz-charitable-trust/ – change `base` (and SITE_URL) for a custom domain.
+// Served from the custom domain https://afrojcharitabletrust.org/ (GitHub Pages), so the site lives at the root.
 export default defineConfig({
   plugins: [react(), staticPages(), adminIndexInDev()],
-  base: "/afroz-charitable-trust/",
+  base: "/",
 });
